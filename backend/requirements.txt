@@ -1,0 +1,22 @@
+# Web framework
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Config and validation
+pydantic-settings
+python-dotenv
+email-validator
+
+# Database
+sqlalchemy[asyncio]
+asyncpg
+alembic
+pgvector
+
+# Auth
+pyjwt
+pwdlib[argon2]
+
+# HTTP client (GitHub and other connectors, tests)
+httpx
