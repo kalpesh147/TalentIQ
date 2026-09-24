@@ -19,7 +19,7 @@ class Settings(BaseSettings):
 
     # --- Infrastructure (matches docker-compose.yml) ---
     database_url: str = (
-        "postgresql+asyncpg://talentiq:talentiq_dev@localhost:5432/talentiq"
+        "postgresql+asyncpg://talentiq:talentiq_dev@localhost:5433/talentiq"
     )
     redis_url: str = "redis://localhost:6379/0"
 
