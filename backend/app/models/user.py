@@ -1,10 +1,10 @@
 import enum
 import uuid
 from datetime import datetime
-
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import Boolean, DateTime, Enum, String, func
 from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import Mapped, mapped_column
+
 
 from app.core.database import Base
 
@@ -39,4 +39,7 @@ class User(Base):
     )
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+    candidate_profile: Mapped["CandidateProfile | None"] = relationship(
+        back_populates="user", uselist=False
     )
