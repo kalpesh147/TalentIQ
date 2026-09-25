@@ -1,6 +1,6 @@
 import re
 
-import fitz  # PyMuPDF
+import pymupdf # PyMuPDF
 
 # A starter skills vocabulary. We'll grow this list over time, and later let
 # the LLM extract skills it doesn't recognize here.
@@ -17,7 +17,7 @@ KNOWN_SKILLS = [
 
 
 def extract_text_from_pdf(file_bytes: bytes) -> str:
-    with fitz.open(stream=file_bytes, filetype="pdf") as doc:
+    with pymupdf.open(stream=file_bytes, filetype="pdf") as doc:
         return "\n".join(page.get_text() for page in doc)
 
 

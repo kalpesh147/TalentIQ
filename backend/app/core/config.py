@@ -22,6 +22,7 @@ class Settings(BaseSettings):
         "postgresql+asyncpg://talentiq:talentiq_dev@localhost:5433/talentiq"
     )
     redis_url: str = "redis://localhost:6379/0"
+    upload_dir: str = "uploads/resumes"
 
     # --- Auth ---
     # Dev-only default. Override JWT_SECRET in .env for anything real.
