@@ -13,12 +13,20 @@ export default function DashboardPage() {
         <p className="mt-1 text-sm text-[var(--color-text-muted)]">
           Logged in as {user?.email} ({user?.role})
         </p>
-        <button
-          onClick={logout}
-          className="mt-4 rounded-[var(--radius-md)] border border-[var(--color-border)] px-4 py-2 text-sm hover:bg-[var(--color-surface-muted)]"
-        >
-          Log out
-        </button>
+        <div className="mt-4 flex gap-3">
+          <a
+            href="/profile"
+            className="rounded-[var(--radius-md)] bg-[var(--color-brand-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--color-brand-700)]"
+          >
+            My Profile
+          </a>
+          <button
+            onClick={logout}
+            className="rounded-[var(--radius-md)] border border-[var(--color-border)] px-4 py-2 text-sm hover:bg-[var(--color-surface-muted)]"
+          >
+            Log out
+          </button>
+        </div>
       </div>
     </div>
   );
