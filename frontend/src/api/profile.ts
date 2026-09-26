@@ -19,3 +19,8 @@ export async function uploadResume(file: File): Promise<Profile> {
   });
   return data;
 }
+
+export async function syncGithub(): Promise<Profile> {
+  const { data } = await apiClient.post<Profile>("/api/profile/me/github/sync");
+  return data;
+}
