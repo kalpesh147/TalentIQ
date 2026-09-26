@@ -36,11 +36,18 @@ export default function NetworkGraph() {
     return lines;
   }, [nodes]);
 
-  useFrame((_, delta) => {
-    if (groupRef.current) {
-      groupRef.current.rotation.y += delta * 0.12;
-      groupRef.current.rotation.x = Math.sin(Date.now() * 0.0001) * 0.15;
-    }
+  useFrame((state, delta) => {
+    const group = groupRef.current;
+    if (!group) return;
+
+    // Slow constant auto-rotation
+    group.rotation.y += delta * 0.08;
+
+    // Subtle parallax tilt toward the cursor, smoothed
+    const targetTiltX = state.pointer.y * 0.15;
+    const targetTiltZ = state.pointer.x * 0.1;
+    group.rotation.x = THREE.MathUtils.lerp(group.rotation.x, targetTiltX, delta * 2);
+    group.rotation.z = THREE.MathUtils.lerp(group.rotation.z, targetTiltZ, delta * 2);
   });
 
   return (
