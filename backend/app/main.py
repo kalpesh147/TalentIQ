@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.routes import auth, profile, resume
+from app.api.routes import auth, github, profile, resume
 from app.core.config import settings
 from app.core.database import engine, get_db
 
@@ -35,6 +35,7 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(profile.router)
 app.include_router(resume.router)
+app.include_router(github.router)
 
 @app.get("/", tags=["meta"])
 async def root() -> dict:

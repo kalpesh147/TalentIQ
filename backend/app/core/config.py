@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     )
     redis_url: str = "redis://localhost:6379/0"
     upload_dir: str = "uploads/resumes"
+    github_token: str = ""
 
     # --- Auth ---
     # Dev-only default. Override JWT_SECRET in .env for anything real.

@@ -1,7 +1,7 @@
 import uuid
 from datetime import date, datetime
 
-from sqlalchemy import ForeignKey, String, Text, func
+from sqlalchemy import DateTime,ForeignKey, String, Text, func
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -31,8 +31,7 @@ class CandidateProfile(Base):
     # GitHub
     github_username: Mapped[str | None] = mapped_column(String(100))
     github_stats: Mapped[dict] = mapped_column(JSONB, default=dict)
-    github_synced_at: Mapped[datetime | None] = mapped_column()
-
+    github_synced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     # LinkedIn (pasted export text, since there is no public API)
     linkedin_text: Mapped[str | None] = mapped_column(Text)
 
