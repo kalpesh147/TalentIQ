@@ -1,6 +1,6 @@
 import re
 
-import pymupdf # PyMuPDF
+import pymupdf
 
 # A starter skills vocabulary. We'll grow this list over time, and later let
 # the LLM extract skills it doesn't recognize here.
@@ -13,6 +13,21 @@ KNOWN_SKILLS = [
     "nlp", "machine learning", "deep learning", "data structures",
     "algorithms", "system design", "rest api", "graphql", "html", "css",
     "tailwind", "figma", "arduino", "raspberry pi", "iot", "solidity",
+    "generative ai", "llm", "langchain", "rag", "prompt engineering",
+    "hugging face", "open source",
+]
+
+# Spelling variants are rewritten before matching, so each skill is stored
+# under one canonical name.
+TEXT_NORMALIZATIONS = [
+    (r"\bgen[\s-]?ai\b", "generative ai"),
+    (r"\bllms\b", "llm"),
+    (r"\blarge language models?\b", "llm"),
+    (r"\bretrieval[\s-]augmented generation\b", "rag"),
+    (r"\bhuggingface\b", "hugging face"),
+    (r"\bopen[\s-]source\b", "open source"),
+    (r"\bprompt[\s-]engineering\b", "prompt engineering"),
+    (r"\bnode[\s.]?js\b", "node.js"),
 ]
 
 
@@ -23,10 +38,14 @@ def extract_text_from_pdf(file_bytes: bytes) -> str:
 
 def extract_skills(text: str) -> list[str]:
     lowered = text.lower()
+    for pattern, replacement in TEXT_NORMALIZATIONS:
+        lowered = re.sub(pattern, replacement, lowered)
+
     found = []
     for skill in KNOWN_SKILLS:
-        # Word-boundary match so "go" doesn't match inside "google".
-        pattern = r"\b" + re.escape(skill) + r"\b"
+        # Lookarounds instead of \b, so "c++" and "c#" match, while "go" still
+        # doesn't match inside "google" and "java" doesn't match "javascript".
+        pattern = r"(?<![\w.+#])" + re.escape(skill) + r"(?![\w+#])"
         if re.search(pattern, lowered):
             found.append(skill)
     return found

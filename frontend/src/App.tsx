@@ -1,10 +1,12 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
-import DashboardPage from "./pages/DashboardPage";
-import ProtectedRoute from "./components/ProtectedRoute";
+import RoleHome from "./pages/RoleHome";
 import ProfilePage from "./pages/ProfilePage";
-import LandingPage from "./pages/LandingPage";
+import CandidateDetailPage from "./pages/CandidateDetailPage";
+import ProtectedRoute from "./components/ProtectedRoute";
+import DashboardLayout from "./components/DashboardLayout";
 
 export default function App() {
   return (
@@ -14,8 +16,11 @@ export default function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route element={<ProtectedRoute />}>
-          <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
+          <Route element={<DashboardLayout />}>
+            <Route path="/dashboard" element={<RoleHome />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/candidates/:id" element={<CandidateDetailPage />} />
+          </Route>
         </Route>
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
