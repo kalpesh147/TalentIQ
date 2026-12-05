@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -23,18 +23,24 @@ export default function NetworkGraph() {
     []
   );
 
-  const edges = useMemo(() => {
-    const lines: [THREE.Vector3, THREE.Vector3][] = [];
+  // One geometry holding every edge as a pair of points (a -> b).
+  const edgeGeometry = useMemo(() => {
+    const points: THREE.Vector3[] = [];
     nodes.forEach((point, i) => {
-      const distances = nodes
+      const nearest = nodes
         .map((other, j) => ({ j, dist: point.distanceTo(other) }))
         .filter((d) => d.j !== i)
         .sort((a, b) => a.dist - b.dist)
         .slice(0, 2);
-      distances.forEach(({ j }) => lines.push([point, nodes[j]]));
+      nearest.forEach(({ j }) => points.push(point, nodes[j]));
     });
-    return lines;
+    return new THREE.BufferGeometry().setFromPoints(points);
   }, [nodes]);
+
+  // Free GPU memory when the component unmounts.
+  useEffect(() => {
+    return () => edgeGeometry.dispose();
+  }, [edgeGeometry]);
 
   useFrame((state, delta) => {
     const group = groupRef.current;
@@ -63,22 +69,9 @@ export default function NetworkGraph() {
           />
         </mesh>
       ))}
-      {edges.map(([a, b], i) => (
-        <Line key={i} start={a} end={b} />
-      ))}
+      <lineSegments geometry={edgeGeometry}>
+        <lineBasicMaterial color="#4338ca" transparent opacity={0.25} />
+      </lineSegments>
     </group>
-  );
-}
-
-function Line({ start, end }: { start: THREE.Vector3; end: THREE.Vector3 }) {
-  const points = useMemo(() => [start, end], [start, end]);
-  const geometry = useMemo(
-    () => new THREE.BufferGeometry().setFromPoints(points),
-    [points]
-  );
-  return (
-    <line geometry={geometry}>
-      <lineBasicMaterial color="#4338ca" transparent opacity={0.25} />
-    </line>
   );
 }
