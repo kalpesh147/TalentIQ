@@ -45,3 +45,21 @@ export interface ProfileUpdatePayload {
   github_username?: string;
   linkedin_text?: string;
 }
+
+// Payloads for adding entries. Dates must be "YYYY-MM-DD" or null,
+// because the backend rejects empty strings for date fields.
+export interface CertificateInput {
+  name: string;
+  issuer: string | null;
+  credential_url: string | null;
+  issue_date: string | null;
+}
+
+export interface HackathonInput {
+  name: string;
+  project_name: string | null;
+  position: string | null;
+  description: string | null;
+  project_url: string | null;
+  event_date: string | null;
+}

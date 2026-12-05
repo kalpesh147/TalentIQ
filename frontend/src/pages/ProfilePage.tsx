@@ -1,6 +1,53 @@
 import { useEffect, useRef, useState } from "react";
-import { fetchMyProfile, syncGithub, updateMyProfile, uploadResume } from "../api/profile";
+import {
+  addCertificate,
+  addHackathon,
+  deleteCertificate,
+  deleteHackathon,
+  fetchMyProfile,
+  syncGithub,
+  updateMyProfile,
+  uploadResume,
+} from "../api/profile";
 import type { Profile } from "../types/profile";
+
+// Empty form fields must become null, or the backend rejects them (especially dates).
+function orNull(value: string): string | null {
+  const trimmed = value.trim();
+  return trimmed === "" ? null : trimmed;
+}
+
+// Only render links that are real web URLs, never "javascript:" or similar.
+function safeUrl(url: string | null): string | null {
+  return url && /^https?:\/\//i.test(url) ? url : null;
+}
+
+function formatDate(value: string | null): string | null {
+  if (!value) return null;
+  return new Date(value).toLocaleDateString("en-IN", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+function errorMessage(err: any, fallback: string): string {
+  const detail = err?.response?.data?.detail;
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail) && detail[0]?.msg) return detail[0].msg;
+  return fallback;
+}
+
+const emptyCertForm = { name: "", issuer: "", credential_url: "", issue_date: "" };
+const emptyHackForm = {
+  name: "",
+  project_name: "",
+  position: "",
+  project_url: "",
+  event_date: "",
+  description: "",
+};
 
 export default function ProfilePage() {
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -14,6 +61,10 @@ export default function ProfilePage() {
   const [linkedinText, setLinkedinText] = useState("");
   const [savingLinkedin, setSavingLinkedin] = useState(false);
   const [linkedinSaved, setLinkedinSaved] = useState(false);
+  const [certForm, setCertForm] = useState(emptyCertForm);
+  const [savingCert, setSavingCert] = useState(false);
+  const [hackForm, setHackForm] = useState(emptyHackForm);
+  const [savingHack, setSavingHack] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -43,8 +94,7 @@ export default function ProfilePage() {
       const updated = await uploadResume(file);
       setProfile(updated);
     } catch (err: any) {
-      const detail = err?.response?.data?.detail;
-      setError(typeof detail === "string" ? detail : "Could not upload resume.");
+      setError(errorMessage(err, "Could not upload resume."));
     } finally {
       setUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -80,8 +130,7 @@ export default function ProfilePage() {
       const updated = await syncGithub();
       setProfile(updated);
     } catch (err: any) {
-      const detail = err?.response?.data?.detail;
-      setError(typeof detail === "string" ? detail : "Could not sync GitHub.");
+      setError(errorMessage(err, "Could not sync GitHub."));
     } finally {
       setSyncingGithub(false);
     }
@@ -102,8 +151,94 @@ export default function ProfilePage() {
     }
   }
 
+  async function handleAddCertificate(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    if (certForm.name.trim().length < 2) {
+      setError("Certificate name must be at least 2 characters.");
+      return;
+    }
+    setSavingCert(true);
+    try {
+      const created = await addCertificate({
+        name: certForm.name.trim(),
+        issuer: orNull(certForm.issuer),
+        credential_url: orNull(certForm.credential_url),
+        issue_date: orNull(certForm.issue_date),
+      });
+      setProfile((prev) =>
+        prev ? { ...prev, certificates: [...prev.certificates, created] } : prev
+      );
+      setCertForm(emptyCertForm);
+    } catch (err: any) {
+      setError(errorMessage(err, "Could not add certificate."));
+    } finally {
+      setSavingCert(false);
+    }
+  }
+
+  async function handleDeleteCertificate(id: string) {
+    setError(null);
+    try {
+      await deleteCertificate(id);
+      setProfile((prev) =>
+        prev ? { ...prev, certificates: prev.certificates.filter((c) => c.id !== id) } : prev
+      );
+    } catch (err: any) {
+      setError(errorMessage(err, "Could not delete certificate."));
+    }
+  }
+
+  async function handleAddHackathon(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    if (hackForm.name.trim().length < 2) {
+      setError("Hackathon name must be at least 2 characters.");
+      return;
+    }
+    setSavingHack(true);
+    try {
+      const created = await addHackathon({
+        name: hackForm.name.trim(),
+        project_name: orNull(hackForm.project_name),
+        position: orNull(hackForm.position),
+        description: orNull(hackForm.description),
+        project_url: orNull(hackForm.project_url),
+        event_date: orNull(hackForm.event_date),
+      });
+      setProfile((prev) =>
+        prev ? { ...prev, hackathons: [...prev.hackathons, created] } : prev
+      );
+      setHackForm(emptyHackForm);
+    } catch (err: any) {
+      setError(errorMessage(err, "Could not add hackathon."));
+    } finally {
+      setSavingHack(false);
+    }
+  }
+
+  async function handleDeleteHackathon(id: string) {
+    setError(null);
+    try {
+      await deleteHackathon(id);
+      setProfile((prev) =>
+        prev ? { ...prev, hackathons: prev.hackathons.filter((h) => h.id !== id) } : prev
+      );
+    } catch (err: any) {
+      setError(errorMessage(err, "Could not delete hackathon."));
+    }
+  }
+
   const inputClass =
     "mt-1 w-full rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white/5 px-3 py-2 text-sm text-[var(--color-text)] outline-none placeholder:text-[var(--color-text-faint)] focus:border-[var(--color-brand-500)]";
+
+  const primaryButtonClass =
+    "rounded-[var(--radius-md)] bg-[var(--color-brand-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--color-brand-700)] disabled:opacity-60";
+
+  const deleteButtonClass =
+    "shrink-0 rounded-[var(--radius-md)] border border-[var(--color-border)] px-3 py-1 text-xs text-[var(--color-danger)] hover:bg-white/5";
+
+  const linkClass = "text-[var(--color-brand-400)] hover:underline";
 
   if (loading) {
     return <div className="text-[var(--color-text-muted)]">Loading profile...</div>;
@@ -135,7 +270,7 @@ export default function ProfilePage() {
           <button
             onClick={handleSaveHeadline}
             disabled={savingHeadline}
-            className="rounded-[var(--radius-md)] bg-[var(--color-brand-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--color-brand-700)] disabled:opacity-60"
+            className={primaryButtonClass}
           >
             {savingHeadline ? "Saving..." : "Save"}
           </button>
@@ -186,7 +321,7 @@ export default function ProfilePage() {
           <button
             onClick={handleSyncGithub}
             disabled={syncingGithub || !profile?.github_username}
-            className="rounded-[var(--radius-md)] bg-[var(--color-brand-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--color-brand-700)] disabled:opacity-60"
+            className={primaryButtonClass}
           >
             {syncingGithub ? "Syncing..." : "Sync GitHub"}
           </button>
@@ -237,7 +372,7 @@ export default function ProfilePage() {
           <button
             onClick={handleSaveLinkedin}
             disabled={savingLinkedin}
-            className="rounded-[var(--radius-md)] bg-[var(--color-brand-600)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--color-brand-700)] disabled:opacity-60"
+            className={primaryButtonClass}
           >
             {savingLinkedin ? "Saving..." : "Save LinkedIn text"}
           </button>
@@ -245,6 +380,188 @@ export default function ProfilePage() {
             <span className="text-sm text-[var(--color-success)]">Saved</span>
           )}
         </div>
+      </div>
+
+      <div className="glass-panel rounded-[var(--radius-xl)] p-6">
+        <h2 className="text-sm font-medium text-[var(--color-text)]">Certificates</h2>
+
+        {profile && profile.certificates.length > 0 ? (
+          <ul className="mt-3 space-y-2">
+            {profile.certificates.map((cert) => {
+              const url = safeUrl(cert.credential_url);
+              const date = formatDate(cert.issue_date);
+              return (
+                <li
+                  key={cert.id}
+                  className="flex items-start justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white/5 px-3 py-2"
+                >
+                  <div className="min-w-0 text-sm">
+                    <p className="font-medium text-[var(--color-text)]">{cert.name}</p>
+                    <p className="text-xs text-[var(--color-text-muted)]">
+                      {[cert.issuer, date].filter(Boolean).join(" · ") || "No details added"}
+                    </p>
+                    {url && (
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`text-xs ${linkClass}`}
+                      >
+                        View credential
+                      </a>
+                    )}
+                  </div>
+                  <button
+                    onClick={() => handleDeleteCertificate(cert.id)}
+                    className={deleteButtonClass}
+                  >
+                    Delete
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+            No certificates added yet.
+          </p>
+        )}
+
+        <form onSubmit={handleAddCertificate} className="mt-4 grid gap-3 sm:grid-cols-2">
+          <input
+            value={certForm.name}
+            onChange={(e) => setCertForm({ ...certForm, name: e.target.value })}
+            placeholder="Certificate name *"
+            maxLength={200}
+            className={inputClass}
+          />
+          <input
+            value={certForm.issuer}
+            onChange={(e) => setCertForm({ ...certForm, issuer: e.target.value })}
+            placeholder="Issuer (e.g. Coursera)"
+            maxLength={200}
+            className={inputClass}
+          />
+          <input
+            value={certForm.credential_url}
+            onChange={(e) => setCertForm({ ...certForm, credential_url: e.target.value })}
+            placeholder="Credential URL (https://...)"
+            maxLength={500}
+            className={inputClass}
+          />
+          <input
+            type="date"
+            value={certForm.issue_date}
+            onChange={(e) => setCertForm({ ...certForm, issue_date: e.target.value })}
+            className={inputClass}
+          />
+          <div className="sm:col-span-2">
+            <button type="submit" disabled={savingCert} className={primaryButtonClass}>
+              {savingCert ? "Adding..." : "Add certificate"}
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div className="glass-panel rounded-[var(--radius-xl)] p-6">
+        <h2 className="text-sm font-medium text-[var(--color-text)]">Hackathons</h2>
+
+        {profile && profile.hackathons.length > 0 ? (
+          <ul className="mt-3 space-y-2">
+            {profile.hackathons.map((hack) => {
+              const url = safeUrl(hack.project_url);
+              const date = formatDate(hack.event_date);
+              return (
+                <li
+                  key={hack.id}
+                  className="flex items-start justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white/5 px-3 py-2"
+                >
+                  <div className="min-w-0 text-sm">
+                    <p className="font-medium text-[var(--color-text)]">{hack.name}</p>
+                    <p className="text-xs text-[var(--color-text-muted)]">
+                      {[hack.project_name, hack.position, date].filter(Boolean).join(" · ") ||
+                        "No details added"}
+                    </p>
+                    {hack.description && (
+                      <p className="mt-1 text-xs text-[var(--color-text-muted)]">
+                        {hack.description}
+                      </p>
+                    )}
+                    {url && (
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`text-xs ${linkClass}`}
+                      >
+                        View project
+                      </a>
+                    )}
+                  </div>
+                  <button
+                    onClick={() => handleDeleteHackathon(hack.id)}
+                    className={deleteButtonClass}
+                  >
+                    Delete
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+            No hackathons added yet.
+          </p>
+        )}
+
+        <form onSubmit={handleAddHackathon} className="mt-4 grid gap-3 sm:grid-cols-2">
+          <input
+            value={hackForm.name}
+            onChange={(e) => setHackForm({ ...hackForm, name: e.target.value })}
+            placeholder="Hackathon name *"
+            maxLength={200}
+            className={inputClass}
+          />
+          <input
+            value={hackForm.project_name}
+            onChange={(e) => setHackForm({ ...hackForm, project_name: e.target.value })}
+            placeholder="Project name"
+            maxLength={200}
+            className={inputClass}
+          />
+          <input
+            value={hackForm.position}
+            onChange={(e) => setHackForm({ ...hackForm, position: e.target.value })}
+            placeholder="Position (e.g. Winner, Finalist)"
+            maxLength={100}
+            className={inputClass}
+          />
+          <input
+            type="date"
+            value={hackForm.event_date}
+            onChange={(e) => setHackForm({ ...hackForm, event_date: e.target.value })}
+            className={inputClass}
+          />
+          <input
+            value={hackForm.project_url}
+            onChange={(e) => setHackForm({ ...hackForm, project_url: e.target.value })}
+            placeholder="Project URL (https://...)"
+            maxLength={500}
+            className={`${inputClass} sm:col-span-2`}
+          />
+          <textarea
+            value={hackForm.description}
+            onChange={(e) => setHackForm({ ...hackForm, description: e.target.value })}
+            rows={3}
+            placeholder="What did you build?"
+            className={`${inputClass} resize-y sm:col-span-2`}
+          />
+          <div className="sm:col-span-2">
+            <button type="submit" disabled={savingHack} className={primaryButtonClass}>
+              {savingHack ? "Adding..." : "Add hackathon"}
+            </button>
+          </div>
+        </form>
       </div>
 
       {profile && profile.skills.length > 0 && (
