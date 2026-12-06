@@ -139,7 +139,7 @@ export default function CandidateJobDetailPage() {
       <div className="mt-5 flex items-center gap-4">
         {job.applied ? (
           <span className="rounded-[var(--radius-md)] bg-[var(--color-success)]/15 px-5 py-2 text-sm font-medium capitalize text-[var(--color-success)]">
-            Applied · {job.stage}
+            {job.stage === "applied" ? "Applied" : `Applied · ${job.stage}`}
           </span>
         ) : (
           <button
