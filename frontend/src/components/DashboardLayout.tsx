@@ -5,6 +5,7 @@ import {
   Users,
   Briefcase,
   MessageSquare,
+  FileText,
   LogOut,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -20,6 +21,8 @@ interface NavItem {
 const candidateNav: NavItem[] = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/profile", label: "My Profile", icon: UserCircle },
+  { to: "/my-jobs", label: "Job Matches", icon: Briefcase, activePrefix: "/my-jobs" },
+  { to: "/my-applications", label: "My Applications", icon: FileText },
 ];
 
 const recruiterNav: NavItem[] = [
@@ -28,7 +31,6 @@ const recruiterNav: NavItem[] = [
 ];
 
 const candidateSoon = [
-  { label: "Job Matches", icon: Briefcase },
   { label: "AI Interview", icon: MessageSquare },
 ];
 

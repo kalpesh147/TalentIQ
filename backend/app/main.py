@@ -11,6 +11,7 @@ from app.api.routes import (
     profile,
     recruiter,
     recruiter_jobs,
+    candidate_jobs,
     resume,
     score,
 )
@@ -47,6 +48,7 @@ app.include_router(github.router)
 app.include_router(score.router)
 app.include_router(recruiter.router)
 app.include_router(recruiter_jobs.router)
+app.include_router(candidate_jobs.router)
 
 
 @app.get("/", tags=["meta"])
