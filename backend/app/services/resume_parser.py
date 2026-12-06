@@ -15,6 +15,10 @@ KNOWN_SKILLS = [
     "tailwind", "figma", "arduino", "raspberry pi", "iot", "solidity",
     "generative ai", "llm", "langchain", "rag", "prompt engineering",
     "hugging face", "open source",
+    # Added: languages, mobile, DevOps, data and testing
+    "sql", "php", "kotlin", "swift", "flutter", "android", "ci/cd",
+    "jenkins", "terraform", "microservices", "selenium", "power bi",
+    "tableau", "apache spark",
 ]
 
 # Spelling variants are rewritten before matching, so each skill is stored
@@ -28,6 +32,10 @@ TEXT_NORMALIZATIONS = [
     (r"\bopen[\s-]source\b", "open source"),
     (r"\bprompt[\s-]engineering\b", "prompt engineering"),
     (r"\bnode[\s.]?js\b", "node.js"),
+    (r"\bci[\s/-]?cd\b", "ci/cd"),
+    (r"\bpower[\s-]?bi\b", "power bi"),
+    (r"\bpy[\s-]?spark\b", "apache spark"),
+    (r"\bmicroservice\b", "microservices"),
 ]
 
 
