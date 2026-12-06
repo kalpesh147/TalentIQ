@@ -209,6 +209,7 @@ async def job_matches(
                 "match_percent": row["match_percent"],
                 "matched_required": row["matched_required"],
                 "missing_required": row["missing_required"],
+                "implied_required": row["implied_required"],
                 "matched_nice": row["matched_nice"],
                 "missing_nice": row["missing_nice"],
                 "semantic_cosine": row["semantic_cosine"],

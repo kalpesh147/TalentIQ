@@ -30,6 +30,25 @@ SEMANTIC_CEIL = 0.85
 NO_REQUIRED_MATCH_CAP = 45
 
 
+# A broad skill is credited when the candidate lists a narrower one that
+# clearly requires it. Kept small and conservative: every entry must be
+# defensible to a recruiter. Credited skills are reported as "implied".
+IMPLIED_BY = {
+    "machine learning": {
+        "deep learning", "tensorflow", "pytorch", "scikit-learn", "keras",
+    },
+    "deep learning": {"tensorflow", "pytorch", "keras"},
+}
+
+
+def _expand(have: set[str]) -> set[str]:
+    out = set(have)
+    for broad, narrow in IMPLIED_BY.items():
+        if have & narrow:
+            out.add(broad)
+    return out
+
+
 def cosine(a, b) -> float:
     dot = sum(x * y for x, y in zip(a, b))
     norm_a = sum(x * x for x in a) ** 0.5
@@ -69,12 +88,14 @@ def keyword_only_score(job, profile) -> int:
 
 def compute_match(job, profile, job_vector, profile_vector, talent: dict | None = None) -> dict:
     """Score one candidate against one job. Returns the percent and the evidence."""
-    have = {s.lower() for s in (profile.skills or [])}
+    explicit = {s.lower() for s in (profile.skills or [])}
+    have = _expand(explicit)
     required = [s.lower() for s in (job.required_skills or [])]
     nice = [s.lower() for s in (job.nice_to_have_skills or [])]
 
     matched_required, missing_required = _coverage(required, have)
     matched_nice, missing_nice = _coverage(nice, have)
+    implied_required = [s for s in matched_required if s not in explicit]
     talent = talent or compute_talent_score(profile)
 
     components: dict[str, dict] = {}
@@ -119,6 +140,7 @@ def compute_match(job, profile, job_vector, profile_vector, talent: dict | None 
         "components": components,
         "matched_required": matched_required,
         "missing_required": missing_required,
+        "implied_required": implied_required,
         "matched_nice": matched_nice,
         "missing_nice": missing_nice,
         "semantic_cosine": round(raw_cosine, 3) if raw_cosine is not None else None,

@@ -60,3 +60,6 @@ body {
   background: var(--color-brand-500);
   color: white;
 }
+
+select { color-scheme: dark; }
+select option { background: var(--color-surface); color: var(--color-text); }
