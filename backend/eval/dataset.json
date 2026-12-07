@@ -1,0 +1,747 @@
+{
+ "note": "SYNTHETIC evaluation data written for this project. Not real people.",
+ "candidates": [
+  {
+   "id": "c01",
+   "name": "Aditi Rao",
+   "headline": "NLP engineer building text classification and search systems",
+   "bio": "Two years of applied NLP: intent classification, semantic search and summarisation for support tickets.",
+   "skills": [
+    "python",
+    "nlp",
+    "machine learning",
+    "pytorch",
+    "hugging face",
+    "docker",
+    "git"
+   ],
+   "github_stats": {
+    "original_repo_count": 14,
+    "total_stars": 40,
+    "total_forks_received": 10,
+    "followers": 5,
+    "top_languages": [
+     "Python",
+     "Jupyter Notebook"
+    ],
+    "account_age_days": 1500
+   },
+   "hackathons": [
+    {
+     "name": "Smart India Hackathon",
+     "project_name": "Ticket triage bot",
+     "position": "Winner",
+     "description": "Fine-tuned a transformer to route support tickets"
+    }
+   ],
+   "certificates": []
+  },
+  {
+   "id": "c02",
+   "name": "Vikram Joshi",
+   "headline": "Data scientist, forecasting and ML models",
+   "bio": "Built demand forecasting models and A/B test analysis. Comfortable with the full ML workflow from features to deployment.",
+   "skills": [
+    "python",
+    "machine learning",
+    "scikit-learn",
+    "pandas",
+    "numpy",
+    "sql",
+    "tableau"
+   ],
+   "github_stats": {
+    "original_repo_count": 9,
+    "total_stars": 12,
+    "total_forks_received": 3,
+    "followers": 5,
+    "top_languages": [
+     "Python"
+    ],
+    "account_age_days": 1200
+   },
+   "hackathons": [],
+   "certificates": []
+  },
+  {
+   "id": "c03",
+   "name": "Neha Kulkarni",
+   "headline": "Full-stack developer, React and Node",
+   "bio": "Ships customer-facing dashboards and REST APIs for startups. Two years of production experience.",
+   "skills": [
+    "react",
+    "node.js",
+    "typescript",
+    "postgresql",
+    "docker",
+    "git",
+    "rest api"
+   ],
+   "github_stats": {
+    "original_repo_count": 20,
+    "total_stars": 35,
+    "total_forks_received": 8,
+    "followers": 5,
+    "top_languages": [
+     "TypeScript",
+     "JavaScript"
+    ],
+    "account_age_days": 1800
+   },
+   "hackathons": [],
+   "certificates": []
+  },
+  {
+   "id": "c04",
+   "name": "Rahul Mehta",
+   "headline": "Frontend developer",
+   "bio": "Builds responsive interfaces and design systems. Strong CSS and accessibility focus.",
+   "skills": [
+    "react",
+    "javascript",
+    "typescript",
+    "css",
+    "html",
+    "tailwind",
+    "figma"
+   ],
+   "github_stats": {
+    "original_repo_count": 11,
+    "total_stars": 8,
+    "total_forks_received": 2,
+    "followers": 5,
+    "top_languages": [
+     "JavaScript",
+     "CSS"
+    ],
+    "account_age_days": 900
+   },
+   "hackathons": [],
+   "certificates": []
+  },
+  {
+   "id": "c05",
+   "name": "Sneha Patil",
+   "headline": "Backend engineer, Python and FastAPI",
+   "bio": "Designs REST services and data pipelines. Owns a production FastAPI service with Postgres and Redis.",
+   "skills": [
+    "python",
+    "fastapi",
+    "postgresql",
+    "redis",
+    "docker",
+    "aws",
+    "git",
+    "rest api"
+   ],
+   "github_stats": {
+    "original_repo_count": 16,
+    "total_stars": 22,
+    "total_forks_received": 5,
+    "followers": 5,
+    "top_languages": [
+     "Python"
+    ],
+    "account_age_days": 1600
+   },
+   "hackathons": [],
+   "certificates": []
+  },
+  {
+   "id": "c06",
+   "name": "Arjun Nair",
+   "headline": "Java backend developer",
+   "bio": "Spring Boot microservices for banking. Interested in moving towards Python.",
+   "skills": [
+    "java",
+    "spring boot",
+    "mysql",
+    "microservices",
+    "docker",
+    "git"
+   ],
+   "github_stats": {
+    "original_repo_count": 7,
+    "total_stars": 3,
+    "total_forks_received": 0,
+    "followers": 5,
+    "top_languages": [
+     "Java"
+    ],
+    "account_age_days": 1000
+   },
+   "hackathons": [],
+   "certificates": []
+  },
+  {
+   "id": "c07",
+   "name": "Priya Sharma",
+   "headline": "Business intelligence analyst",
+   "bio": "Builds executive dashboards and weekly reports. Writes complex SQL daily.",
+   "skills": [
+    "sql",
+    "power bi",
+    "tableau",
+    "python",
+    "pandas"
+   ],
+   "github_stats": {
+    "original_repo_count": 2,
+    "total_stars": 0,
+    "total_forks_received": 0,
+    "followers": 5,
+    "top_languages": [
+     "Python"
+    ],
+    "account_age_days": 400
+   },
+   "hackathons": [],
+   "certificates": [
+    {
+     "name": "Microsoft Power BI Data Analyst",
+     "issuer": "Microsoft"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "name": "Karan Singh",
+   "headline": "DevOps engineer",
+   "bio": "Runs Kubernetes clusters on AWS, writes Terraform and CI pipelines.",
+   "skills": [
+    "docker",
+    "kubernetes",
+    "aws",
+    "terraform",
+    "ci/cd",
+    "linux",
+    "jenkins",
+    "git"
+   ],
+   "github_stats": {
+    "original_repo_count": 8,
+    "total_stars": 5,
+    "total_forks_received": 1,
+    "followers": 5,
+    "top_languages": [
+     "Shell",
+     "Python"
+    ],
+    "account_age_days": 1400
+   },
+   "hackathons": [],
+   "certificates": [
+    {
+     "name": "AWS Certified Solutions Architect",
+     "issuer": "Amazon"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "name": "Ishita Verma",
+   "headline": "IoT and embedded systems developer",
+   "bio": "Firmware and sensor pipelines on Raspberry Pi and Arduino. Some Python scripting.",
+   "skills": [
+    "python",
+    "iot",
+    "arduino",
+    "raspberry pi",
+    "c++",
+    "linux"
+   ],
+   "github_stats": {
+    "original_repo_count": 10,
+    "total_stars": 6,
+    "total_forks_received": 1,
+    "followers": 5,
+    "top_languages": [
+     "C++",
+     "Python"
+    ],
+    "account_age_days": 1100
+   },
+   "hackathons": [],
+   "certificates": []
+  },
+  {
+   "id": "c10",
+   "name": "Manish Gupta",
+   "headline": "Fresher, interested in everything",
+   "bio": "Recent graduate. Completed many online courses.",
+   "skills": [
+    "python",
+    "java",
+    "javascript",
+    "react",
+    "node.js",
+    "machine learning",
+    "nlp",
+    "docker",
+    "aws",
+    "sql",
+    "django",
+    "flask",
+    "git",
+    "mongodb",
+    "kubernetes"
+   ],
+   "github_stats": {
+    "original_repo_count": 4,
+    "total_stars": 0,
+    "total_forks_received": 0,
+    "followers": 5,
+    "top_languages": [
+     "Python",
+     "JavaScript"
+    ],
+    "account_age_days": 300
+   },
+   "hackathons": [],
+   "certificates": [
+    {
+     "name": "Udemy Complete Bootcamp",
+     "issuer": "Udemy"
+    },
+    {
+     "name": "Coursera ML",
+     "issuer": "Coursera"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "name": "Divya Reddy",
+   "headline": "Computer vision engineer",
+   "bio": "Object detection and segmentation for retail shelves. Deploys models with Docker.",
+   "skills": [
+    "python",
+    "opencv",
+    "deep learning",
+    "pytorch",
+    "machine learning",
+    "docker"
+   ],
+   "github_stats": {
+    "original_repo_count": 12,
+    "total_stars": 30,
+    "total_forks_received": 7,
+    "followers": 5,
+    "top_languages": [
+     "Python"
+    ],
+    "account_age_days": 1700
+   },
+   "hackathons": [
+    {
+     "name": "Retail AI Hackathon",
+     "project_name": "Shelf scanner",
+     "position": "Runner up",
+     "description": "Detected out-of-stock items from camera feeds"
+    }
+   ],
+   "certificates": []
+  },
+  {
+   "id": "c12",
+   "name": "Rohan Desai",
+   "headline": "Software engineer working on search and recommendations",
+   "bio": "Built ranking models for an e-commerce site and the Python services around them.",
+   "skills": [
+    "python",
+    "scikit-learn",
+    "sql",
+    "fastapi",
+    "docker"
+   ],
+   "github_stats": {
+    "original_repo_count": 13,
+    "total_stars": 18,
+    "total_forks_received": 4,
+    "followers": 5,
+    "top_languages": [
+     "Python"
+    ],
+    "account_age_days": 1500
+   },
+   "hackathons": [],
+   "certificates": []
+  },
+  {
+   "id": "c13",
+   "name": "Tanvi Bhat",
+   "headline": "Cloud engineer",
+   "bio": "Migrates workloads to AWS, manages Docker images and monitoring.",
+   "skills": [
+    "aws",
+    "docker",
+    "linux",
+    "python",
+    "git"
+   ],
+   "github_stats": {
+    "original_repo_count": 5,
+    "total_stars": 2,
+    "total_forks_received": 0,
+    "followers": 5,
+    "top_languages": [
+     "Python",
+     "Shell"
+    ],
+    "account_age_days": 800
+   },
+   "hackathons": [],
+   "certificates": [
+    {
+     "name": "AWS Cloud Practitioner",
+     "issuer": "Amazon"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "name": "Sahil Khan",
+   "headline": "Full-stack developer, Python and React",
+   "bio": "Builds internal tools with Django on the backend and React on the front.",
+   "skills": [
+    "python",
+    "django",
+    "react",
+    "postgresql",
+    "javascript",
+    "docker",
+    "git"
+   ],
+   "github_stats": {
+    "original_repo_count": 15,
+    "total_stars": 10,
+    "total_forks_received": 2,
+    "followers": 5,
+    "top_languages": [
+     "Python",
+     "JavaScript"
+    ],
+    "account_age_days": 1300
+   },
+   "hackathons": [],
+   "certificates": []
+  },
+  {
+   "id": "c15",
+   "name": "Meera Iyer",
+   "headline": "Data analyst",
+   "bio": "Cleans and analyses operational data, builds Power BI dashboards for operations teams.",
+   "skills": [
+    "sql",
+    "power bi",
+    "excel",
+    "python",
+    "pandas"
+   ],
+   "github_stats": {
+    "original_repo_count": 3,
+    "total_stars": 1,
+    "total_forks_received": 0,
+    "followers": 5,
+    "top_languages": [
+     "Python"
+    ],
+    "account_age_days": 600
+   },
+   "hackathons": [],
+   "certificates": []
+  },
+  {
+   "id": "c16",
+   "name": "Aman Verma",
+   "headline": "Generative AI developer",
+   "bio": "Builds LLM applications with retrieval-augmented generation and agents.",
+   "skills": [
+    "python",
+    "llm",
+    "langchain",
+    "rag",
+    "generative ai",
+    "hugging face",
+    "fastapi"
+   ],
+   "github_stats": {
+    "original_repo_count": 9,
+    "total_stars": 26,
+    "total_forks_received": 6,
+    "followers": 5,
+    "top_languages": [
+     "Python"
+    ],
+    "account_age_days": 900
+   },
+   "hackathons": [
+    {
+     "name": "GenAI Hackathon",
+     "project_name": "Policy QA bot",
+     "position": "Winner",
+     "description": "RAG assistant over internal policy documents"
+    }
+   ],
+   "certificates": []
+  },
+  {
+   "id": "c17",
+   "name": "Pooja Joshi",
+   "headline": "Mobile developer",
+   "bio": "Android apps in Kotlin and Flutter.",
+   "skills": [
+    "kotlin",
+    "flutter",
+    "android",
+    "git",
+    "rest api"
+   ],
+   "github_stats": {
+    "original_repo_count": 8,
+    "total_stars": 4,
+    "total_forks_received": 1,
+    "followers": 5,
+    "top_languages": [
+     "Kotlin",
+     "Dart"
+    ],
+    "account_age_days": 1000
+   },
+   "hackathons": [],
+   "certificates": []
+  },
+  {
+   "id": "c18",
+   "name": "Nikhil Rao",
+   "headline": "Site reliability engineer",
+   "bio": "On-call, observability, Kubernetes operations and automation in Go and Python.",
+   "skills": [
+    "kubernetes",
+    "docker",
+    "go",
+    "python",
+    "linux",
+    "aws",
+    "ci/cd"
+   ],
+   "github_stats": {
+    "original_repo_count": 11,
+    "total_stars": 14,
+    "total_forks_received": 3,
+    "followers": 5,
+    "top_languages": [
+     "Go",
+     "Python"
+    ],
+    "account_age_days": 1900
+   },
+   "hackathons": [],
+   "certificates": []
+  },
+  {
+   "id": "c19",
+   "name": "Zoya Ansari",
+   "headline": "Student, ML enthusiast",
+   "bio": "Final-year student. Built a sentiment analysis project and a movie recommender.",
+   "skills": [
+    "python",
+    "machine learning",
+    "nlp",
+    "scikit-learn",
+    "pandas"
+   ],
+   "github_stats": {
+    "original_repo_count": 6,
+    "total_stars": 4,
+    "total_forks_received": 1,
+    "followers": 5,
+    "top_languages": [
+     "Python",
+     "Jupyter Notebook"
+    ],
+    "account_age_days": 700
+   },
+   "hackathons": [
+    {
+     "name": "College Hackathon",
+     "project_name": "Sentiment dashboard",
+     "position": null,
+     "description": "Classified tweets and plotted trends"
+    }
+   ],
+   "certificates": []
+  },
+  {
+   "id": "c20",
+   "name": "Harsh Pandey",
+   "headline": "Node.js backend developer",
+   "bio": "APIs and queues in Node with Postgres. Light React experience.",
+   "skills": [
+    "node.js",
+    "postgresql",
+    "javascript",
+    "express",
+    "docker",
+    "redis",
+    "react"
+   ],
+   "github_stats": {
+    "original_repo_count": 10,
+    "total_stars": 9,
+    "total_forks_received": 2,
+    "followers": 5,
+    "top_languages": [
+     "JavaScript"
+    ],
+    "account_age_days": 1250
+   },
+   "hackathons": [],
+   "certificates": []
+  }
+ ],
+ "jobs": [
+  {
+   "id": "j1",
+   "title": "AI/ML Engineer",
+   "description": "Build and ship NLP and machine learning models for text analysis, search and recommendation features.",
+   "required_skills": [
+    "python",
+    "machine learning",
+    "nlp"
+   ],
+   "nice_to_have_skills": [
+    "pytorch",
+    "docker"
+   ]
+  },
+  {
+   "id": "j2",
+   "title": "Full-stack Developer",
+   "description": "Build web applications with a React frontend and a Node.js backend for a SaaS product.",
+   "required_skills": [
+    "react",
+    "node.js",
+    "postgresql"
+   ],
+   "nice_to_have_skills": [
+    "typescript",
+    "docker"
+   ]
+  },
+  {
+   "id": "j3",
+   "title": "Backend Engineer (Python)",
+   "description": "Design and run Python REST services backed by Postgres. Own reliability and performance of core APIs.",
+   "required_skills": [
+    "python",
+    "fastapi",
+    "postgresql"
+   ],
+   "nice_to_have_skills": [
+    "docker",
+    "redis",
+    "aws"
+   ]
+  },
+  {
+   "id": "j4",
+   "title": "Data Analyst",
+   "description": "Turn business data into dashboards and insight for operations teams using SQL and BI tools.",
+   "required_skills": [
+    "sql",
+    "python",
+    "power bi"
+   ],
+   "nice_to_have_skills": [
+    "tableau",
+    "pandas"
+   ]
+  },
+  {
+   "id": "j5",
+   "title": "DevOps Engineer",
+   "description": "Operate container platforms and cloud infrastructure, automate delivery pipelines.",
+   "required_skills": [
+    "docker",
+    "kubernetes",
+    "aws"
+   ],
+   "nice_to_have_skills": [
+    "terraform",
+    "ci/cd",
+    "linux"
+   ]
+  },
+  {
+   "id": "j6",
+   "title": "Data Scientist",
+   "description": "Build predictive models and run experiments on product and operations data, then explain results to stakeholders.",
+   "required_skills": [
+    "python",
+    "machine learning",
+    "pandas"
+   ],
+   "nice_to_have_skills": [
+    "scikit-learn",
+    "sql"
+   ]
+  },
+  {
+   "id": "j7",
+   "title": "Frontend Developer",
+   "description": "Build fast, accessible user interfaces for a web product with a shared component library.",
+   "required_skills": [
+    "react",
+    "typescript",
+    "css"
+   ],
+   "nice_to_have_skills": [
+    "tailwind",
+    "figma"
+   ]
+  },
+  {
+   "id": "j8",
+   "title": "Generative AI Engineer",
+   "description": "Build LLM-powered features: retrieval-augmented generation, agents and evaluation of model output.",
+   "required_skills": [
+    "python",
+    "llm",
+    "rag"
+   ],
+   "nice_to_have_skills": [
+    "langchain",
+    "fastapi"
+   ]
+  },
+  {
+   "id": "j9",
+   "title": "Java Backend Developer",
+   "description": "Develop and maintain Spring Boot services for a transactional platform backed by a relational database.",
+   "required_skills": [
+    "java",
+    "spring boot",
+    "mysql"
+   ],
+   "nice_to_have_skills": [
+    "docker",
+    "microservices"
+   ]
+  },
+  {
+   "id": "j10",
+   "title": "Cloud Engineer",
+   "description": "Design and run workloads on AWS, automate infrastructure and keep systems secure and observable.",
+   "required_skills": [
+    "aws",
+    "python",
+    "linux"
+   ],
+   "nice_to_have_skills": [
+    "terraform",
+    "docker"
+   ]
+  }
+ ]
+}

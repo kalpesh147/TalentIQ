@@ -4,7 +4,7 @@ match % = weighted blend of
   - required-skill coverage   (explainable, exact on canonical skill names)
   - semantic similarity       (embedding cosine, catches related experience)
   - nice-to-have coverage
-  - Talent Score              (small quality signal)
+  - Talent Score              (weight 0: reported next to the match, not part of it)
 
 Everything here is deterministic. No LLM is involved, so every number can be
 explained and reproduced.
@@ -16,7 +16,11 @@ WEIGHTS = {
     "required_skills": 0.45,
     "semantic": 0.30,
     "nice_to_have": 0.10,
-    "talent_score": 0.15,
+    # Weight 0 since the matching evaluation (eval/RESULTS.md): leaving Talent
+    # Score out of the fit score ranked as well or better on 2 of 10 jobs and
+    # worse on none. Job fit should not rise with GitHub stars; the Talent Score
+    # is still computed and shown beside the match.
+    "talent_score": 0.0,
 }
 
 # Cosine similarity of bge-small-en-v1.5 rarely goes below ~0.45 even for
@@ -24,6 +28,14 @@ WEIGHTS = {
 # Starting calibration; to be tuned on the labeled evaluation set.
 SEMANTIC_FLOOR = 0.45
 SEMANTIC_CEIL = 0.85
+
+# Share of the score removed when ALL required skills are missing; scales
+# linearly with how many are missing. 0.5 means a candidate with 1 of 3
+# required skills keeps 1 - 0.5 * (2/3) = 67% of the blended score. It does not
+# change who ranks first (eval/RESULTS.md); it makes the percentage honest:
+# non-fits scored 50%+ fell from 5% to 2% and the average for non-fits from
+# 28 to 17. 0.7 separated slightly more but also pushed partial fits too low.
+COVERAGE_PENALTY = 0.5
 
 # If a job lists required skills and the candidate has none of them,
 # semantic similarity alone must not carry the match above this.
@@ -125,6 +137,10 @@ def compute_match(job, profile, job_vector, profile_vector, talent: dict | None 
 
     total_weight = sum(c["weight"] for c in components.values())
     percent = sum(c["weight"] * c["score"] for c in components.values()) / total_weight
+
+    if required:
+        coverage = len(matched_required) / len(required)
+        percent *= 1 - COVERAGE_PENALTY * (1 - coverage)
 
     capped = False
     if required and not matched_required and percent > NO_REQUIRED_MATCH_CAP:
