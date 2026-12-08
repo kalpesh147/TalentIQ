@@ -6,6 +6,7 @@ import {
   Briefcase,
   MessageSquare,
   FileText,
+  BarChart3,
   LogOut,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -28,13 +29,14 @@ const candidateNav: NavItem[] = [
 const recruiterNav: NavItem[] = [
   { to: "/dashboard", label: "Candidates", icon: Users, activePrefix: "/candidates" },
   { to: "/jobs", label: "Jobs", icon: Briefcase, activePrefix: "/jobs" },
+  { to: "/analytics", label: "Analytics", icon: BarChart3 },
 ];
 
 const candidateSoon = [
   { label: "AI Interview", icon: MessageSquare },
 ];
 
-const recruiterSoon = [{ label: "Hiring Analytics", icon: Briefcase }];
+const recruiterSoon = [{ label: "Team Analytics", icon: Users }];
 
 export default function DashboardLayout() {
   const user = useAuthStore((s) => s.user);

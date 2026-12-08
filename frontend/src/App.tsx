@@ -11,6 +11,7 @@ import JobMatchesPage from "./pages/JobMatchesPage";
 import CandidateJobsPage from "./pages/CandidateJobsPage";
 import CandidateJobDetailPage from "./pages/CandidateJobDetailPage";
 import MyApplicationsPage from "./pages/MyApplicationsPage";
+import AnalyticsPage from "./pages/AnalyticsPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout";
 
@@ -29,6 +30,7 @@ export default function App() {
             <Route path="/my-jobs" element={<CandidateJobsPage />} />
             <Route path="/my-jobs/:id" element={<CandidateJobDetailPage />} />
             <Route path="/my-applications" element={<MyApplicationsPage />} />
+            <Route path="/analytics" element={<AnalyticsPage />} />
             <Route path="/jobs" element={<JobsPage />} />
             <Route path="/jobs/new" element={<JobFormPage />} />
             <Route path="/jobs/:id" element={<JobMatchesPage />} />

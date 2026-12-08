@@ -53,7 +53,7 @@ IMPLIED_BY = {
 }
 
 
-def _expand(have: set[str]) -> set[str]:
+def expand_implied(have: set[str]) -> set[str]:
     out = set(have)
     for broad, narrow in IMPLIED_BY.items():
         if have & narrow:
@@ -101,7 +101,7 @@ def keyword_only_score(job, profile) -> int:
 def compute_match(job, profile, job_vector, profile_vector, talent: dict | None = None) -> dict:
     """Score one candidate against one job. Returns the percent and the evidence."""
     explicit = {s.lower() for s in (profile.skills or [])}
-    have = _expand(explicit)
+    have = expand_implied(explicit)
     required = [s.lower() for s in (job.required_skills or [])]
     nice = [s.lower() for s in (job.nice_to_have_skills or [])]
 
