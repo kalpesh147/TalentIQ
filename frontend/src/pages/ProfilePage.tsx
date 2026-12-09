@@ -32,10 +32,10 @@ function formatDate(value: string | null): string | null {
   });
 }
 
-function errorMessage(err: any, fallback: string): string {
-  const detail = err?.response?.data?.detail;
+function errorMessage(err: unknown, fallback: string): string {
+  const detail = (err as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail;
   if (typeof detail === "string") return detail;
-  if (Array.isArray(detail) && detail[0]?.msg) return detail[0].msg;
+  if (Array.isArray(detail) && detail[0]?.msg) return String(detail[0].msg);
   return fallback;
 }
 
@@ -93,7 +93,7 @@ export default function ProfilePage() {
     try {
       const updated = await uploadResume(file);
       setProfile(updated);
-    } catch (err: any) {
+    } catch (err) {
       setError(errorMessage(err, "Could not upload resume."));
     } finally {
       setUploading(false);
@@ -129,7 +129,7 @@ export default function ProfilePage() {
     try {
       const updated = await syncGithub();
       setProfile(updated);
-    } catch (err: any) {
+    } catch (err) {
       setError(errorMessage(err, "Could not sync GitHub."));
     } finally {
       setSyncingGithub(false);
@@ -170,7 +170,7 @@ export default function ProfilePage() {
         prev ? { ...prev, certificates: [...prev.certificates, created] } : prev
       );
       setCertForm(emptyCertForm);
-    } catch (err: any) {
+    } catch (err) {
       setError(errorMessage(err, "Could not add certificate."));
     } finally {
       setSavingCert(false);
@@ -184,7 +184,7 @@ export default function ProfilePage() {
       setProfile((prev) =>
         prev ? { ...prev, certificates: prev.certificates.filter((c) => c.id !== id) } : prev
       );
-    } catch (err: any) {
+    } catch (err) {
       setError(errorMessage(err, "Could not delete certificate."));
     }
   }
@@ -210,7 +210,7 @@ export default function ProfilePage() {
         prev ? { ...prev, hackathons: [...prev.hackathons, created] } : prev
       );
       setHackForm(emptyHackForm);
-    } catch (err: any) {
+    } catch (err) {
       setError(errorMessage(err, "Could not add hackathon."));
     } finally {
       setSavingHack(false);
@@ -224,7 +224,7 @@ export default function ProfilePage() {
       setProfile((prev) =>
         prev ? { ...prev, hackathons: prev.hackathons.filter((h) => h.id !== id) } : prev
       );
-    } catch (err: any) {
+    } catch (err) {
       setError(errorMessage(err, "Could not delete hackathon."));
     }
   }

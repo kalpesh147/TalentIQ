@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
+import { matchTone } from "../components/matchTone";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, MapPin, Pencil } from "lucide-react";
 import {
@@ -10,12 +11,6 @@ import {
 } from "../api/jobs";
 
 const STAGES: ApplicationStage[] = ["applied", "shortlisted", "interview", "offer", "rejected"];
-
-function matchTone(p: number): string {
-  if (p >= 70) return "text-[var(--color-success)] bg-[var(--color-success)]/10 border-[var(--color-success)]/30";
-  if (p >= 45) return "text-[var(--color-brand-400)] bg-[var(--color-brand-500)]/10 border-[var(--color-brand-500)]/30";
-  return "text-[var(--color-warning)] bg-[var(--color-warning)]/10 border-[var(--color-warning)]/30";
-}
 
 function SkillChips({ items, kind }: { items: string[]; kind: "have" | "implied" | "missing" | "nice" }) {
   const cls = {
@@ -100,19 +95,25 @@ export default function JobMatchesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const load = useCallback(() => {
+  useEffect(() => {
     if (!id) return;
-    setLoading(true);
+    let cancelled = false;
     fetchMatches(id, { appliedOnly, minMatch })
       .then((r) => {
+        if (cancelled) return;
         setData(r);
         setError("");
       })
-      .catch(() => setError("Could not load matches."))
-      .finally(() => setLoading(false));
+      .catch(() => {
+        if (!cancelled) setError("Could not load matches.");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [id, appliedOnly, minMatch]);
-
-  useEffect(load, [load]);
 
   async function handleStage(m: MatchRow, stage: ApplicationStage) {
     if (!id || !m.application_id) return;
@@ -162,14 +163,14 @@ export default function JobMatchesPage() {
 
       <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-[var(--color-text-muted)]">
         <label className="flex items-center gap-2">
-          <input type="checkbox" checked={appliedOnly} onChange={(e) => setAppliedOnly(e.target.checked)} />
+          <input type="checkbox" checked={appliedOnly} onChange={(e) => { setLoading(true); setAppliedOnly(e.target.checked); }} />
           Applicants only
         </label>
         <label className="flex items-center gap-2">
           Min match
           <select
             value={minMatch}
-            onChange={(e) => setMinMatch(Number(e.target.value))}
+            onChange={(e) => { setLoading(true); setMinMatch(Number(e.target.value)); }}
             className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white/5 px-2 py-1 text-xs text-[var(--color-text)] outline-none"
           >
             {[0, 30, 50, 70].map((v) => (

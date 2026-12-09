@@ -10,11 +10,14 @@ import type { TalentScore } from "../types/score";
 import RadialProgress from "../components/RadialProgress";
 import AnimatedNumber from "../components/AnimatedNumber";
 import ScoreCard from "../components/ScoreCard";
+import IntegrityPanel from "../components/IntegrityPanel";
+import { fetchMyIntegrity, type IntegrityReport } from "../api/integrity";
 
 export default function DashboardPage() {
   const user = useAuthStore((s) => s.user);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [score, setScore] = useState<TalentScore | null>(null);
+  const [integrity, setIntegrity] = useState<IntegrityReport | null>(null);
   const [loading, setLoading] = useState(user?.role === "candidate");
 
   useEffect(() => {
@@ -26,6 +29,10 @@ export default function DashboardPage() {
       })
       .catch(() => {})
       .finally(() => setLoading(false));
+    // Separate request: a failure here must not hide the rest of the dashboard.
+    fetchMyIntegrity()
+      .then(setIntegrity)
+      .catch(() => setIntegrity(null));
   }, [user?.role]);
 
   const githubStats = profile?.github_stats as { public_repos?: number } | undefined;
@@ -102,6 +109,12 @@ export default function DashboardPage() {
         >
           <ScoreCard score={score} />
         </motion.div>
+      )}
+
+      {integrity && (
+        <div className="mt-6">
+          <IntegrityPanel report={integrity} audience="candidate" />
+        </div>
       )}
 
       {/* Asymmetric stat layout */}

@@ -210,13 +210,12 @@ export default function RecruiterDashboardPage() {
   const latestRequest = useRef(0);
 
   useEffect(() => {
-    const timer = setTimeout(() => setDebouncedQ(q.trim()), 250);
+    const timer = setTimeout(() => { setLoading(true); setDebouncedQ(q.trim()); }, 250);
     return () => clearTimeout(timer);
   }, [q]);
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     fetchCandidates({ q: debouncedQ, minScore, sort })
       .then((result) => {
         if (cancelled) return;
@@ -244,9 +243,9 @@ export default function RecruiterDashboardPage() {
     try {
       const result = await copilotSearch(text);
       if (requestId === latestRequest.current) setCopilot(result);
-    } catch (err: any) {
+    } catch (err) {
       if (requestId !== latestRequest.current) return;
-      const detail = err?.response?.data?.detail;
+      const detail = (err as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail;
       setCopilotError(
         typeof detail === "string"
           ? detail
@@ -265,7 +264,7 @@ export default function RecruiterDashboardPage() {
     setCopilotLoading(false);
   }
 
-  function useExample(text: string) {
+  function applyExample(text: string) {
     setCopilotInput(text);
     void runCopilot(text);
   }
@@ -339,7 +338,7 @@ export default function RecruiterDashboardPage() {
               <button
                 key={example}
                 type="button"
-                onClick={() => useExample(example)}
+                onClick={() => applyExample(example)}
                 disabled={copilotLoading}
                 className="rounded-full border border-[var(--color-border)] px-3 py-1 text-xs text-[var(--color-text-muted)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)] disabled:opacity-60"
               >
@@ -379,7 +378,7 @@ export default function RecruiterDashboardPage() {
           </div>
           <select
             value={minScore}
-            onChange={(e) => setMinScore(Number(e.target.value))}
+            onChange={(e) => { setLoading(true); setMinScore(Number(e.target.value)); }}
             className={selectClass}
           >
             <option className="bg-[var(--color-surface)]" value={0}>Any score</option>
@@ -390,7 +389,7 @@ export default function RecruiterDashboardPage() {
           </select>
           <select
             value={sort}
-            onChange={(e) => setSort(e.target.value as "score" | "name")}
+            onChange={(e) => { setLoading(true); setSort(e.target.value as "score" | "name"); }}
             className={selectClass}
           >
             <option className="bg-[var(--color-surface)]" value="score">Best score first</option>

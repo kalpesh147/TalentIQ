@@ -30,8 +30,8 @@ export default function RegisterPage() {
       const { access_token, user } = await registerUser(form);
       setAuth(user, access_token);
       navigate("/dashboard");
-    } catch (err: any) {
-      const detail = err?.response?.data?.detail;
+    } catch (err) {
+      const detail = (err as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail;
       setError(typeof detail === "string" ? detail : "Could not create account.");
     } finally {
       setLoading(false);

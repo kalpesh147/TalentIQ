@@ -13,6 +13,7 @@ from app.api.routes import (
     recruiter_jobs,
     recruiter_analytics,
     candidate_jobs,
+    integrity,
     resume,
     score,
 )
@@ -50,6 +51,8 @@ app.include_router(score.router)
 app.include_router(recruiter.router)
 app.include_router(recruiter_jobs.router)
 app.include_router(recruiter_analytics.router)
+app.include_router(integrity.recruiter_router)
+app.include_router(integrity.candidate_router)
 app.include_router(candidate_jobs.router)
 
 

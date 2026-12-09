@@ -10,7 +10,6 @@ export default function JobsPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    setLoading(true);
     fetchJobs(filter === "all" ? undefined : filter)
       .then((r) => {
         setJobs(r.items);
@@ -41,7 +40,7 @@ export default function JobsPage() {
         {(["all", "open", "closed"] as const).map((f) => (
           <button
             key={f}
-            onClick={() => setFilter(f)}
+            onClick={() => { setLoading(true); setFilter(f); }}
             className={`rounded-full px-3 py-1 text-xs font-medium capitalize ${
               filter === f
                 ? "bg-[var(--color-brand-500)]/20 text-[var(--color-brand-400)]"

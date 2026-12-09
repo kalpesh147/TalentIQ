@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, MapPin } from "lucide-react";
 import { applyToJob, fetchJobDetail, type CandidateJob } from "../api/candidateJobs";
-import { matchTone } from "./CandidateJobsPage";
+import { matchTone } from "../components/matchTone";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function errorMessage(err: any, fallback: string): string {

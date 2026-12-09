@@ -7,6 +7,7 @@ import {
   MessageSquare,
   FileText,
   BarChart3,
+  ShieldAlert,
   LogOut,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -30,6 +31,7 @@ const recruiterNav: NavItem[] = [
   { to: "/dashboard", label: "Candidates", icon: Users, activePrefix: "/candidates" },
   { to: "/jobs", label: "Jobs", icon: Briefcase, activePrefix: "/jobs" },
   { to: "/analytics", label: "Analytics", icon: BarChart3 },
+  { to: "/integrity", label: "Integrity", icon: ShieldAlert },
 ];
 
 const candidateSoon = [

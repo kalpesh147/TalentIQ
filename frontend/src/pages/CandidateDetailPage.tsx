@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Award, ExternalLink, MapPin, Trophy } from "lucide-react";
 import { fetchCandidate, type CandidateDetail } from "../api/recruiter";
 import ScoreCard from "../components/ScoreCard";
+import IntegrityPanel from "../components/IntegrityPanel";
+import { fetchCandidateIntegrity, type IntegrityReport } from "../api/integrity";
 
 function safeUrl(url: string | null): string | null {
   if (!url) return null;
@@ -20,26 +22,48 @@ function initials(name: string): string {
 
 export default function CandidateDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const [detail, setDetail] = useState<CandidateDetail | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  // Results are stored with the id they belong to. Loading is then "no result for
+  // the current id yet", which also resets correctly when moving between candidates.
+  const [result, setResult] = useState<{
+    id: string;
+    detail: CandidateDetail | null;
+    error: string | null;
+  } | null>(null);
+  const [integrityResult, setIntegrityResult] = useState<{
+    id: string;
+    report: IntegrityReport | null;
+  } | null>(null);
+
+  const current = result && result.id === id ? result : null;
+  const loading = Boolean(id) && current === null;
+  const detail = current?.detail ?? null;
+  const error = current?.error ?? null;
+  const integrity = integrityResult && integrityResult.id === id ? integrityResult.report : null;
 
   useEffect(() => {
     if (!id) return;
-    setLoading(true);
+    fetchCandidateIntegrity(id)
+      .then((report) => setIntegrityResult({ id, report }))
+      .catch(() => setIntegrityResult({ id, report: null }));
+  }, [id]);
+
+  useEffect(() => {
+    if (!id) return;
     fetchCandidate(id)
-      .then(setDetail)
+      .then((d) => setResult({ id, detail: d, error: null }))
       .catch((err) => {
         const status = err?.response?.status;
-        setError(
-          status === 403
-            ? "You don't have permission to view candidates."
-            : status === 404
-              ? "Candidate not found."
-              : "Could not load this candidate."
-        );
-      })
-      .finally(() => setLoading(false));
+        setResult({
+          id,
+          detail: null,
+          error:
+            status === 403
+              ? "You don't have permission to view candidates."
+              : status === 404
+                ? "Candidate not found."
+                : "Could not load this candidate.",
+        });
+      });
   }, [id]);
 
   const backLink = (
@@ -122,6 +146,8 @@ export default function CandidateDetailPage() {
       </div>
 
       <ScoreCard score={score} />
+
+      {integrity && <IntegrityPanel report={integrity} audience="recruiter" />}
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="glass-panel rounded-[var(--radius-xl)] p-6">
