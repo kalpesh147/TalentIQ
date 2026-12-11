@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Search, MapPin, Sparkles, X } from "lucide-react";
+import { BadgeCheck, Search, MapPin, Sparkles, X } from "lucide-react";
 import { useAuthStore } from "../store/authStore";
 import {
   copilotSearch,
@@ -117,7 +117,8 @@ function Understanding({ result }: { result: CopilotResult }) {
 
 function CandidateCard({ c, index }: { c: CandidateSummary; index: number }) {
   const matched = c.matched_skills ?? [];
-  const shown = [...matched, ...c.top_skills.filter((s) => !matched.includes(s))].slice(0, 6);
+  const verified = c.verified_skills ?? [];
+  const shown = [...new Set([...matched, ...verified, ...c.top_skills])].slice(0, 6);
   const extra = c.skill_count - shown.length;
 
   return (
@@ -155,6 +156,9 @@ function CandidateCard({ c, index }: { c: CandidateSummary; index: number }) {
                     : "rounded-full bg-[var(--color-brand-500)]/15 px-2.5 py-0.5 text-[11px] font-medium text-[var(--color-brand-400)]"
                 }
               >
+                {verified.includes(skill) && (
+                  <BadgeCheck size={11} className="mr-1 inline text-[var(--color-success)]" />
+                )}
                 {skill}
               </span>
             ))}

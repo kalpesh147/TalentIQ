@@ -46,6 +46,18 @@ def _dimension(parts: list[tuple[float, float]], evidence: list[str], confidence
     return {"score": round(total), "evidence": evidence, "confidence": confidence}
 
 
+VERIFIED_SKILLS_BONUS = 15  # max points added to coding ability
+CODING_TEST_BONUS = 25  # max points added to problem solving
+
+
+def _add_bonus(dim: dict, points: float, evidence: str, confidence: str | None = None) -> None:
+    """Verified evidence can only raise a dimension, never lower it."""
+    dim["score"] = min(100, round(dim["score"] + points))
+    dim["evidence"].append(evidence)
+    if confidence:
+        dim["confidence"] = confidence
+
+
 def _label_for(score: int) -> str:
     for threshold, label in LABEL_BANDS:
         if score >= threshold:
@@ -167,6 +179,25 @@ def compute_talent_score(profile) -> dict:
             "low",
         ),
     }
+
+    verification = getattr(profile, "verification", None) or {}
+    verified = verification.get("verified_skills") or []
+    if verified:
+        _add_bonus(
+            dimensions["coding_ability"],
+            VERIFIED_SKILLS_BONUS * _scale(len(verified), 3) / 100,
+            f"{len(verified)} skill(s) verified by quiz: "
+            + ", ".join(v["skill"] for v in verified[:5]),
+            "high" if len(verified) >= 3 else "medium",
+        )
+    coding_best = verification.get("coding_best")
+    if coding_best is not None:
+        _add_bonus(
+            dimensions["problem_solving"],
+            CODING_TEST_BONUS * coding_best / 100,
+            f"Best coding test result: {coding_best}%",
+            "medium",
+        )
 
     overall = round(sum(WEIGHTS[name] * dim["score"] for name, dim in dimensions.items()))
 

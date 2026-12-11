@@ -4,7 +4,7 @@ import {
   UserCircle,
   Users,
   Briefcase,
-  MessageSquare,
+  BadgeCheck,
   FileText,
   BarChart3,
   ShieldAlert,
@@ -25,6 +25,7 @@ const candidateNav: NavItem[] = [
   { to: "/profile", label: "My Profile", icon: UserCircle },
   { to: "/my-jobs", label: "Job Matches", icon: Briefcase, activePrefix: "/my-jobs" },
   { to: "/my-applications", label: "My Applications", icon: FileText },
+  { to: "/verify", label: "Verify Skills", icon: BadgeCheck },
 ];
 
 const recruiterNav: NavItem[] = [
@@ -34,9 +35,7 @@ const recruiterNav: NavItem[] = [
   { to: "/integrity", label: "Integrity", icon: ShieldAlert },
 ];
 
-const candidateSoon = [
-  { label: "AI Interview", icon: MessageSquare },
-];
+const candidateSoon: { label: string; icon: LucideIcon }[] = [];
 
 const recruiterSoon = [{ label: "Team Analytics", icon: Users }];
 
@@ -93,9 +92,11 @@ export default function DashboardLayout() {
             </NavLink>
           ))}
 
-          <p className="px-3 pb-1 pt-5 text-xs font-semibold uppercase tracking-wide text-[var(--color-text-faint)]">
-            Coming soon
-          </p>
+          {comingSoon.length > 0 && (
+            <p className="px-3 pb-1 pt-5 text-xs font-semibold uppercase tracking-wide text-[var(--color-text-faint)]">
+              Coming soon
+            </p>
+          )}
           {comingSoon.map((item) => (
             <div
               key={item.label}

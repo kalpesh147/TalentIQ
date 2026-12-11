@@ -91,6 +91,9 @@ def _summary(profile: CandidateProfile, score: dict) -> dict:
         "hackathon_count": len(profile.hackathons),
         "certificate_count": len(profile.certificates),
         "data_completeness": score["data_completeness"],
+        "verified_skills": [
+            v["skill"] for v in (profile.verification or {}).get("verified_skills", [])
+        ],
     }
 
 
@@ -243,4 +246,5 @@ async def get_candidate(user_id: uuid.UUID, db: AsyncSession = Depends(get_db)) 
             "hackathons": [HackathonOut.model_validate(h) for h in profile.hackathons],
         },
         "score": compute_talent_score(profile),
+        "verification": profile.verification or {},
     }

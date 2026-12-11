@@ -6,6 +6,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.routes import (
+    assessments,
     auth,
     github,
     profile,
@@ -54,6 +55,7 @@ app.include_router(recruiter_analytics.router)
 app.include_router(integrity.recruiter_router)
 app.include_router(integrity.candidate_router)
 app.include_router(candidate_jobs.router)
+app.include_router(assessments.router)
 
 
 @app.get("/", tags=["meta"])

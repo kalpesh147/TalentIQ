@@ -1,15 +1,22 @@
 # Project map
 
-Generated 2026-12-06 17:36 by `python -m scripts.project_map`.
+Generated 2026-12-11 10:27 by `python -m scripts.project_map`.
 Everything below is read from the code. Do not edit by hand; regenerate instead.
 
 ## API routes
 
-28 endpoints, read from the app's OpenAPI schema.
+39 endpoints, read from the app's OpenAPI schema.
 
 | Method | Path | Tag | Summary |
 |---|---|---|---|
 | GET | `/` | meta | Root |
+| POST | `/api/assessments/coding` | assessments | Start Coding |
+| GET | `/api/assessments/coding/{attempt_id}` | assessments | Get Coding |
+| POST | `/api/assessments/coding/{attempt_id}/run` | assessments | Run Coding |
+| POST | `/api/assessments/coding/{attempt_id}/submit` | assessments | Submit Coding |
+| GET | `/api/assessments/overview` | assessments | Overview |
+| POST | `/api/assessments/quiz` | assessments | Start Quiz |
+| POST | `/api/assessments/quiz/{attempt_id}/submit` | assessments | Submit Quiz |
 | POST | `/api/auth/login` | auth | Login |
 | GET | `/api/auth/me` | auth | Me |
 | POST | `/api/auth/register` | auth | Register |
@@ -25,10 +32,14 @@ Everything below is read from the code. Do not edit by hand; regenerate instead.
 | POST | `/api/profile/me/github/sync` | profile | Sync Github |
 | POST | `/api/profile/me/hackathons` | profile | Add Hackathon |
 | DELETE | `/api/profile/me/hackathons/{hackathon_id}` | profile | Delete Hackathon |
+| GET | `/api/profile/me/integrity` | integrity | My Integrity |
 | POST | `/api/profile/me/resume` | profile | Upload Resume |
+| GET | `/api/recruiter/analytics/overview` | recruiter-analytics | Overview |
 | GET | `/api/recruiter/candidates` | recruiter | List Candidates |
 | GET | `/api/recruiter/candidates/{user_id}` | recruiter | Get Candidate |
 | POST | `/api/recruiter/copilot` | recruiter | Copilot Search |
+| GET | `/api/recruiter/integrity` | integrity | List Integrity |
+| GET | `/api/recruiter/integrity/{user_id}` | integrity | Candidate Integrity |
 | GET | `/api/recruiter/jobs` | recruiter-jobs | List Jobs |
 | POST | `/api/recruiter/jobs` | recruiter-jobs | Create Job |
 | GET | `/api/recruiter/jobs/{job_id}` | recruiter-jobs | Get Job |
@@ -70,6 +81,7 @@ Which roles may call each route is set in the router or handler code; this map d
 | `github_stats` | JSONB | required |
 | `github_synced_at` | DATETIME |  |
 | `linkedin_text` | TEXT |  |
+| `verification` | JSONB | required |
 | `created_at` | DATETIME | required |
 | `updated_at` | DATETIME | required |
 
@@ -126,6 +138,21 @@ Which roles may call each route is set in the router or handler code; this map d
 | `content_hash` | VARCHAR(64) | required |
 | `updated_at` | DATETIME | required |
 
+### `skill_assessments`
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | UUID | primary key |
+| `user_id` | UUID | -> users.id, required |
+| `kind` | VARCHAR(20) | required |
+| `subject` | VARCHAR(200) | required |
+| `status` | VARCHAR(20) | required |
+| `score` | INTEGER |  |
+| `payload` | JSONB | required |
+| `result` | JSONB | required |
+| `created_at` | DATETIME | required |
+| `completed_at` | DATETIME |  |
+
 ### `users`
 
 | Column | Type | Notes |
@@ -154,6 +181,9 @@ Extracted from `App.tsx` with a regex:
 | `/my-jobs` | `CandidateJobsPage` |
 | `/my-jobs/:id` | `CandidateJobDetailPage` |
 | `/my-applications` | `MyApplicationsPage` |
+| `/verify` | `VerifyPage` |
+| `/analytics` | `AnalyticsPage` |
+| `/integrity` | `IntegrityPage` |
 | `/jobs` | `JobsPage` |
 | `/jobs/new` | `JobFormPage` |
 | `/jobs/:id` | `JobMatchesPage` |
@@ -164,18 +194,21 @@ Extracted from `App.tsx` with a regex:
 
 ### Backend app
 
-34 files
+43 files
 
 ```
 backend/app/__init__.py  (0 lines)
 backend/app/api/__init__.py  (0 lines)
 backend/app/api/deps.py  (55 lines)
 backend/app/api/routes/__init__.py  (0 lines)
+backend/app/api/routes/assessments.py  (454 lines)
 backend/app/api/routes/auth.py  (107 lines)
 backend/app/api/routes/candidate_jobs.py  (171 lines)
 backend/app/api/routes/github.py  (50 lines)
+backend/app/api/routes/integrity.py  (95 lines)
 backend/app/api/routes/profile.py  (149 lines)
-backend/app/api/routes/recruiter.py  (246 lines)
+backend/app/api/routes/recruiter.py  (250 lines)
+backend/app/api/routes/recruiter_analytics.py  (108 lines)
 backend/app/api/routes/recruiter_jobs.py  (246 lines)
 backend/app/api/routes/resume.py  (78 lines)
 backend/app/api/routes/score.py  (32 lines)
@@ -183,29 +216,35 @@ backend/app/core/__init__.py  (0 lines)
 backend/app/core/config.py  (49 lines)
 backend/app/core/database.py  (24 lines)
 backend/app/core/security.py  (35 lines)
-backend/app/main.py  (71 lines)
-backend/app/models/__init__.py  (15 lines)
+backend/app/main.py  (78 lines)
+backend/app/models/__init__.py  (17 lines)
+backend/app/models/assessment.py  (39 lines)
 backend/app/models/embedding.py  (31 lines)
 backend/app/models/job.py  (72 lines)
-backend/app/models/profile.py  (87 lines)
+backend/app/models/profile.py  (93 lines)
 backend/app/models/user.py  (45 lines)
 backend/app/schemas/__init__.py  (0 lines)
 backend/app/schemas/auth.py  (48 lines)
 backend/app/schemas/job.py  (69 lines)
 backend/app/schemas/profile.py  (64 lines)
 backend/app/services/__init__.py  (0 lines)
+backend/app/services/analytics.py  (102 lines)
+backend/app/services/code_runner.py  (165 lines)
+backend/app/services/coding_problems.py  (396 lines)
 backend/app/services/copilot.py  (344 lines)
 backend/app/services/embeddings.py  (133 lines)
+backend/app/services/fraud.py  (321 lines)
 backend/app/services/github_service.py  (87 lines)
-backend/app/services/matching.py  (162 lines)
+backend/app/services/matching.py  (178 lines)
+backend/app/services/quiz.py  (234 lines)
 backend/app/services/resume_parser.py  (59 lines)
 backend/app/services/skills.py  (95 lines)
-backend/app/services/talent_score.py  (188 lines)
+backend/app/services/talent_score.py  (219 lines)
 ```
 
 ### Backend scripts
 
-7 files
+9 files
 
 ```
 backend/scripts/__init__.py  (0 lines)
@@ -214,46 +253,60 @@ backend/scripts/project_map.py  (193 lines)
 backend/scripts/reparse_skills.py  (44 lines)
 backend/scripts/seed_demo_candidates.py  (245 lines)
 backend/scripts/test_embeddings.py  (42 lines)
+backend/scripts/test_fraud.py  (129 lines)
 backend/scripts/test_matching.py  (62 lines)
+backend/scripts/test_runner.py  (93 lines)
 ```
 
 ### Frontend src
 
-36 files
+48 files
 
 ```
+frontend/src/api/analytics.ts  (49 lines)
+frontend/src/api/assessments.ts  (130 lines)
 frontend/src/api/auth.ts  (17 lines)
 frontend/src/api/candidateJobs.ts  (58 lines)
+frontend/src/api/integrity.ts  (47 lines)
 frontend/src/api/jobs.ts  (101 lines)
 frontend/src/api/profile.ts  (51 lines)
-frontend/src/api/recruiter.ts  (85 lines)
+frontend/src/api/recruiter.ts  (88 lines)
 frontend/src/api/score.ts  (7 lines)
-frontend/src/App.tsx  (42 lines)
+frontend/src/App.tsx  (48 lines)
 frontend/src/components/AnimatedNumber.tsx  (17 lines)
 frontend/src/components/AuthBackground.tsx  (16 lines)
-frontend/src/components/DashboardLayout.tsx  (135 lines)
+frontend/src/components/CodingRunner.tsx  (253 lines)
+frontend/src/components/DashboardLayout.tsx  (140 lines)
+frontend/src/components/IntegrityPanel.tsx  (92 lines)
+frontend/src/components/integrityTone.ts  (10 lines)
+frontend/src/components/matchTone.ts  (5 lines)
 frontend/src/components/ProtectedRoute.tsx  (7 lines)
+frontend/src/components/QuizRunner.tsx  (191 lines)
 frontend/src/components/RadialProgress.tsx  (49 lines)
+frontend/src/components/RichText.tsx  (40 lines)
 frontend/src/components/ScoreCard.tsx  (129 lines)
 frontend/src/components/three/HeroCanvas.tsx  (22 lines)
 frontend/src/components/three/NetworkGraph.tsx  (77 lines)
 frontend/src/index.css  (65 lines)
 frontend/src/lib/apiClient.ts  (24 lines)
 frontend/src/main.tsx  (10 lines)
-frontend/src/pages/CandidateDetailPage.tsx  (277 lines)
+frontend/src/pages/AnalyticsPage.tsx  (218 lines)
+frontend/src/pages/CandidateDetailPage.tsx  (312 lines)
 frontend/src/pages/CandidateJobDetailPage.tsx  (160 lines)
-frontend/src/pages/CandidateJobsPage.tsx  (89 lines)
-frontend/src/pages/DashboardPage.tsx  (187 lines)
+frontend/src/pages/CandidateJobsPage.tsx  (84 lines)
+frontend/src/pages/DashboardPage.tsx  (200 lines)
+frontend/src/pages/IntegrityPage.tsx  (64 lines)
 frontend/src/pages/JobFormPage.tsx  (166 lines)
-frontend/src/pages/JobMatchesPage.tsx  (198 lines)
-frontend/src/pages/JobsPage.tsx  (111 lines)
+frontend/src/pages/JobMatchesPage.tsx  (199 lines)
+frontend/src/pages/JobsPage.tsx  (110 lines)
 frontend/src/pages/LandingPage.tsx  (129 lines)
 frontend/src/pages/LoginPage.tsx  (102 lines)
 frontend/src/pages/MyApplicationsPage.tsx  (80 lines)
 frontend/src/pages/ProfilePage.tsx  (584 lines)
-frontend/src/pages/RecruiterDashboardPage.tsx  (428 lines)
+frontend/src/pages/RecruiterDashboardPage.tsx  (431 lines)
 frontend/src/pages/RegisterPage.tsx  (143 lines)
 frontend/src/pages/RoleHome.tsx  (8 lines)
+frontend/src/pages/VerifyPage.tsx  (117 lines)
 frontend/src/store/authStore.ts  (22 lines)
 frontend/src/types/auth.ts  (28 lines)
 frontend/src/types/profile.ts  (65 lines)
@@ -262,10 +315,11 @@ frontend/src/types/score.ts  (14 lines)
 
 ## Alembic migrations
 
-4 files
+5 files
 
 ```
 4ee22e931694_make_github_synced_at_timezone_aware.py
+a7d3f1c2b9e4_add_skill_assessments.py
 c4ebe93dffd3_add_jobs_applications_and_profile_.py
 c6ec6c5a60c3_add_candidate_profile_certificates_.py
 ee0b4a5a4219_create_users_table.py

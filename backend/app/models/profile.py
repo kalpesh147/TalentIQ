@@ -35,6 +35,12 @@ class CandidateProfile(Base):
     # LinkedIn (pasted export text, since there is no public API)
     linkedin_text: Mapped[str | None] = mapped_column(Text)
 
+    # Summary of finished assessments, refreshed whenever one completes:
+    # {"verified_skills": [{"skill", "score"}], "coding_best": int | None, ...}
+    verification: Mapped[dict] = mapped_column(
+        JSONB, default=dict, server_default="{}"
+    )
+
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
         server_default=func.now(), onupdate=func.now()

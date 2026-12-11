@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Award, ExternalLink, MapPin, Trophy } from "lucide-react";
+import { ArrowLeft, Award, BadgeCheck, ExternalLink, MapPin, Trophy } from "lucide-react";
 import { fetchCandidate, type CandidateDetail } from "../api/recruiter";
 import ScoreCard from "../components/ScoreCard";
 import IntegrityPanel from "../components/IntegrityPanel";
@@ -206,14 +206,23 @@ export default function CandidateDetailPage() {
             Skills ({profile.skills.length})
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
-            {profile.skills.map((skill) => (
-              <span
-                key={skill}
-                className="rounded-full bg-[var(--color-brand-500)]/15 px-3 py-1 text-xs font-medium text-[var(--color-brand-400)]"
-              >
-                {skill}
-              </span>
-            ))}
+            {profile.skills.map((skill) => {
+              const proof = detail.verification?.verified_skills?.find(
+                (v) => v.skill === skill.toLowerCase()
+              );
+              return (
+                <span
+                  key={skill}
+                  title={proof ? `Verified by quiz: ${proof.score}%` : undefined}
+                  className="rounded-full bg-[var(--color-brand-500)]/15 px-3 py-1 text-xs font-medium text-[var(--color-brand-400)]"
+                >
+                  {proof && (
+                    <BadgeCheck size={12} className="mr-1 inline text-[var(--color-success)]" />
+                  )}
+                  {skill}
+                </span>
+              );
+            })}
             {profile.skills.length === 0 && (
               <p className="text-sm text-[var(--color-text-faint)]">No skills detected yet.</p>
             )}

@@ -1,6 +1,7 @@
 import { apiClient } from "../lib/apiClient";
 import type { Certificate, Hackathon } from "../types/profile";
 import type { TalentScore } from "../types/score";
+import type { Verification } from "./assessments";
 
 export interface CandidateSummary {
   user_id: string;
@@ -16,6 +17,7 @@ export interface CandidateSummary {
   hackathon_count: number;
   certificate_count: number;
   data_completeness: number;
+  verified_skills?: string[];
   matched_skills?: string[];
 }
 
@@ -39,6 +41,7 @@ export interface CandidateDetail {
     hackathons: Hackathon[];
   };
   score: TalentScore;
+  verification?: Verification;
 }
 
 export interface CopilotFilters {

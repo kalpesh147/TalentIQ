@@ -1,3 +1,4 @@
+from app.models.assessment import SkillAssessment
 from app.models.embedding import ProfileEmbedding
 from app.models.job import Application, JobPosting
 from app.models.profile import CandidateProfile, Certificate, Hackathon
@@ -12,4 +13,5 @@ __all__ = [
     "JobPosting",
     "Application",
     "ProfileEmbedding",
+    "SkillAssessment",
 ]
